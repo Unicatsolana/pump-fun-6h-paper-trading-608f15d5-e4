@@ -13,6 +13,16 @@
   b6184f6d4cb6b3fae9e9d1c93d9303dafccafab36793b72ebc3a4200c3400c41,
   L1 regrade reproduced.
 - Gap: **+13.82 SOL above cutoff**.
+- Regrade after the staged rewrite of `main.ts`/`strategy.ts`
+  (2026-12-17, same kit CLI, process driver, worktree): net PnL
+  **+84.118578109 SOL**, valid, L1 reproduced, max drawdown
+  **0.155824376**, **2,469 fills**, **105 distinct mints**, 108
+  round trips, win rate 0.361, action_log_sha256
+  b6184f6d4cb6b3fae9e9d1c93d9303dafccafab36793b72ebc3a4200c3400c41,
+  identical to the grade above. Guardrail arithmetic from those
+  metrics: 108 round trips over the 20-coin minimum, drawdown
+  0.156 under the 0.50 cap, PnL above 0. Net without the top 3
+  coins +42.360815144 SOL (top-3 share of gains 0.4743).
 - Cost sensitivity: **+67.95 SOL at 2x fees**. Concentration: top 3
   coins are 47.4% of gains; net without them **+42.36 SOL**. The
   90% bootstrap interval is +38.48 to +132.89 SOL.

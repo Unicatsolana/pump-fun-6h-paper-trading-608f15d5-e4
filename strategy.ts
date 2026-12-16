@@ -380,8 +380,11 @@ export function createStrategy(p: Params) {
         if (t.bestMarkMult >= p.tierMarks[i]!) targetFrac = p.tierFracs[i]!;
       }
       let target = Math.max(p.seedFloor, targetFrac * brake * equity);
-      const fade = Math.max(0, Math.min(1, (30 - equity) / 15));
-      target *= 1 + (t.conv - 1) * fade;
+      // Conviction sizing fades out as equity passes 30 SOL:
+      // entry flow separates coins when the book is small, and
+      // stops mattering once tiers and bank rungs drive size.
+      const convFade = Math.max(0, Math.min(1, (30 - equity) / 15));
+      target *= 1 + (t.conv - 1) * convFade;
       // Hot hand: banked profit recycles at 1.25x target size
       // for 2,000 slots after a bank rung fills.
       if (slot - lastBankSlot <= p.hotHandSlots) target *= 1 + p.hotHandK;

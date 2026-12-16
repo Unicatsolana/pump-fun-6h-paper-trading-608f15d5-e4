@@ -11,4 +11,9 @@
 import { runBot } from './vendor/makefun-bot.ts';
 import { createStrategy, DEFAULT_PARAMS } from './strategy.ts';
 
-await runBot({ onBatch: createStrategy(DEFAULT_PARAMS) });
+// One strategy instance for the whole replay: its per-mint
+// tracks and lane state carry across batches, so it is built
+// once here and handed to the shim as the batch handler.
+const onBatch = createStrategy(DEFAULT_PARAMS);
+
+await runBot({ onBatch });
