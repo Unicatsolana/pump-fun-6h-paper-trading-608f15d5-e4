@@ -386,7 +386,8 @@ export function createStrategy(p: Params) {
       const convFade = Math.max(0, Math.min(1, (30 - equity) / 15));
       target *= 1 + (t.conv - 1) * convFade;
       // Hot hand: banked profit recycles at 1.25x target size
-      // for 2,000 slots after a bank rung fills.
+      // for 2,000 slots after a bank rung fills, then the boost
+      // lapses until the next rung banks.
       if (slot - lastBankSlot <= p.hotHandSlots) target *= 1 + p.hotHandK;
       if (t.lane === 3) target = Math.min(target, Math.max(0.05, p.guardCapFrac * equity));
       if (t.lane === 4) target = Math.min(target, Math.max(0.03, p.snipCapFrac * equity));
