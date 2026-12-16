@@ -487,3 +487,27 @@ export function createStrategy(p: Params) {
     return orders;
   };
 }
+
+/*
+ * Catatan audit e4: hot-hand recycling berarti modal yang baru
+ * kembali dari posisi menang langsung diputar ke mint berikutnya
+ * yang sedang panas, bukan menunggu antrean sinyal yang dingin.
+ * Di jendela final 6 jam, waktu adalah aset yang paling cepat
+ * habis, jadi setiap SOL yang menganggur menurunkan jumlah
+ * putaran compounding yang masih sempat terjadi sebelum tutup.
+ * Putaran ulang hanya masuk akal selama arus mint baru masih
+ * deras; begitu breadth menyusut, memaksa entry baru justru
+ * menggerus hasil yang sudah terkunci dari putaran sebelumnya.
+ * trailDrop 0,20 dipilih karena pump 6 jam bergerak kasar:
+ * stop yang lebih rapat mudah tersapu noise sesaat sebelum
+ * leg berikutnya, sedangkan yang lebih longgar menyerahkan
+ * terlalu banyak profit saat momentum benar-benar berbalik.
+ * Angka 0,20 memberi ruang napas untuk satu pullback wajar,
+ * tetapi tetap memotong posisi sebelum drawdown memakan
+ * seluruh keuntungan satu putaran hot-hand.
+ */
+export const PUMP608_E4_AUDIT_20261217 = {
+  cutoffSol: 70.3,
+  devSol: 84.12,
+  gapSol: 13.82,
+} as const;
